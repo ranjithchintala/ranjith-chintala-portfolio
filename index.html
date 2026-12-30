@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Ranjith Chintala — Clinical Data Management professional." />
+  <title>Ranjith Chintala | Clinical Data Management</title>
+  <style>
+    :root {
+      --bg: #f7f8fc;
+      --surface: #ffffff;
+      --ink: #172033;
+      --muted: #657087;
+      --line: #e5e9f1;
+      --accent: #2563eb;
+      --accent-dark: #1747b5;
+      --soft: #edf3ff;
+      --shadow: 0 18px 55px rgba(22, 34, 58, .08);
+      --radius: 20px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+    body {
+      margin: 0; background: var(--bg); color: var(--ink);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.65;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(1120px, calc(100% - 40px)); margin: 0 auto; }
+    header {
+      position: sticky; top: 0; z-index: 20; background: rgba(255,255,255,.9);
+      border-bottom: 1px solid rgba(229,233,241,.85); backdrop-filter: blur(14px);
+    }
+    .nav { min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { font-weight: 800; letter-spacing: -.04em; font-size: 1.15rem; }
+    .brand span { color: var(--accent); }
+    .nav-links { display: flex; align-items: center; gap: 25px; color: var(--muted); font-size: .91rem; }
+    .nav-links a:hover { color: var(--accent); }
+    .menu-btn { display: none; border: 1px solid var(--line); background: white; padding: 9px 12px; border-radius: 10px; color: var(--ink); }
+    .hero { padding: 100px 0 82px; overflow: hidden; }
+    .hero-grid { display: grid; grid-template-columns: 1.35fr .65fr; align-items: center; gap: 60px; }
+    .eyebrow { color: var(--accent); text-transform: uppercase; letter-spacing: .16em; font-size: .76rem; font-weight: 800; }
+    h1 { margin: 14px 0 8px; font-size: clamp(2.7rem, 6vw, 5rem); letter-spacing: -.065em; line-height: 1.04; }
+    .role { color: var(--accent); font-size: clamp(1.15rem, 2vw, 1.5rem); font-weight: 700; margin: 15px 0 20px; }
+    .hero-copy { max-width: 680px; color: var(--muted); font-size: 1.08rem; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 9px; padding: 12px 19px; border-radius: 12px; font-weight: 700; font-size: .92rem; border: 1px solid var(--line); transition: .2s ease; }
+    .btn-primary { background: var(--accent); color: white; border-color: var(--accent); }
+    .btn-primary:hover { background: var(--accent-dark); transform: translateY(-2px); }
+    .btn-light { background: white; }
+    .btn-light:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
+    .hero-card { background: var(--surface); border: 1px solid var(--line); border-radius: 26px; padding: 30px; box-shadow: var(--shadow); position: relative; }
+    .hero-card:before { content: ""; position: absolute; width: 150px; height: 150px; border-radius: 50%; background: var(--soft); right: -45px; top: -45px; z-index: 0; }
+    .hero-card > * { position: relative; z-index: 1; }
+    .initials { width: 68px; height: 68px; border-radius: 20px; display: grid; place-items: center; color: white; background: linear-gradient(135deg, #2563eb, #60a5fa); font-weight: 800; font-size: 1.4rem; margin-bottom: 24px; }
+    .quick-item { padding: 15px 0; border-top: 1px solid var(--line); }
+    .quick-item small { display: block; color: var(--muted); margin-bottom: 3px; }
+    .quick-item strong { font-size: .98rem; }
+    section { padding: 76px 0; }
+    .section-head { margin-bottom: 32px; }
+    .section-kicker { color: var(--accent); text-transform: uppercase; letter-spacing: .14em; font-size: .72rem; font-weight: 800; }
+    h2 { font-size: clamp(2rem, 4vw, 2.75rem); letter-spacing: -.045em; line-height: 1.15; margin: 8px 0 0; }
+    .section-intro { color: var(--muted); max-width: 700px; margin: 12px 0 0; }
+    .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 28px; box-shadow: 0 8px 28px rgba(22,34,58,.035); }
+    .about-text { color: var(--muted); font-size: 1.04rem; max-width: 900px; margin: 0; }
+    .experience-list { display: grid; gap: 18px; }
+    .experience-card { display: grid; grid-template-columns: 1fr auto; gap: 12px 25px; }
+    .experience-card h3, .skill-card h3, .education-card h3 { margin: 0; font-size: 1.16rem; letter-spacing: -.02em; }
+    .company { color: var(--accent); font-weight: 700; margin-top: 4px; }
+    .date { color: var(--muted); font-size: .9rem; white-space: nowrap; }
+    .experience-card p { grid-column: 1 / -1; margin: 3px 0 0; color: var(--muted); }
+    .skills-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+    .skill-card h3 { margin-bottom: 15px; }
+    .skill-card p { margin: 0; color: var(--muted); }
+    .skill-card.wide { grid-column: 1 / -1; }
+    .competencies { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .competency { background: var(--soft); border: 1px solid #dce8ff; padding: 20px; border-radius: 16px; color: #29436f; font-weight: 600; }
+    .education-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .education-card .year { color: var(--accent); font-weight: 800; font-size: .85rem; margin-bottom: 10px; }
+    .education-card p { color: var(--muted); margin: 8px 0 0; }
+    .result { display: inline-block; margin-top: 16px; background: var(--soft); color: var(--accent-dark); padding: 6px 11px; border-radius: 999px; font-size: .83rem; font-weight: 800; }
+    .language-list { display: flex; flex-wrap: wrap; gap: 10px; }
+    .language { background: white; border: 1px solid var(--line); padding: 10px 16px; border-radius: 999px; font-weight: 650; }
+    .contact-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .contact-card { display: flex; align-items: flex-start; gap: 14px; }
+    .contact-icon { width: 42px; height: 42px; display: grid; place-items: center; background: var(--soft); color: var(--accent); border-radius: 13px; flex: 0 0 auto; font-weight: 800; }
+    .contact-card small { display: block; color: var(--muted); }
+    .contact-card a, .contact-card strong { overflow-wrap: anywhere; }
+    footer { border-top: 1px solid var(--line); padding: 25px 0; color: var(--muted); font-size: .88rem; text-align: center; }
+    @media (max-width: 800px) {
+      .hero { padding: 70px 0 55px; }
+      .hero-grid { grid-template-columns: 1fr; gap: 35px; }
+      .hero-card { max-width: 520px; }
+      .education-grid { grid-template-columns: 1fr; }
+      .competencies { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 650px) {
+      .container { width: min(100% - 30px, 1120px); }
+      .nav { min-height: 64px; }
+      .menu-btn { display: block; }
+      .nav-links { display: none; position: absolute; top: 64px; left: 0; right: 0; padding: 18px 22px 22px; background: white; border-bottom: 1px solid var(--line); flex-direction: column; align-items: flex-start; gap: 15px; }
+      .nav-links.open { display: flex; }
+      section { padding: 58px 0; }
+      .skills-grid, .contact-wrap { grid-template-columns: 1fr; }
+      .skill-card.wide { grid-column: auto; }
+      .experience-card { grid-template-columns: 1fr; }
+      .date { white-space: normal; }
+      .experience-card p { grid-column: auto; }
+      .card { padding: 23px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="container nav" aria-label="Main navigation">
+      <a class="brand" href="#home">RC<span>.</span></a>
+      <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="navLinks">Menu</button>
+      <div class="nav-links" id="navLinks">
+        <a href="#about">About</a>
+        <a href="#experience">Experience</a>
+        <a href="#skills">Skills &amp; Responsibilities</a>
+        <a href="#education">Education</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">Clinical Data Management</div>
+          <h1>Ranjith<br />Chintala</h1>
+          <div class="role">Clinical Data Management Professional</div>
+          <p class="hero-copy">Dedicated Clinical Data Management professional with 3 years and 7 months of experience seeking a challenging position within a reputed organization to contribute to organizational growth while advancing technical expertise and professional learning.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#experience">View Experience <span aria-hidden="true">↗</span></a>
+            <a class="btn btn-light" href="mailto:ranjithkumarchintala@gmail.com">Contact Me</a>
+          </div>
+        </div>
+        <aside class="hero-card" aria-label="Professional details">
+          <div class="initials">RC</div>
+          <div class="quick-item"><small>Current Role</small><strong>Associate Clinical Data Coordinator</strong></div>
+          <div class="quick-item"><small>Current Organization</small><strong>IQVIA</strong></div>
+          <div class="quick-item"><small>Clinical Database</small><strong>Medidata Rave &amp; Rave X</strong></div>
+          <div class="quick-item"><small>Location</small><strong>Guntur, Andhra Pradesh</strong></div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">Profile</div>
+          <h2>About Me</h2>
+        </div>
+        <div class="card">
+          <p class="about-text">Dedicated Clinical Data Management professional with 3 years and 7 months of experience seeking a challenging position within a reputed organization to contribute to organizational growth while advancing technical expertise and professional learning.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="experience">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">Career</div>
+          <h2>Work Experience</h2>
+        </div>
+        <div class="experience-list">
+          <article class="card experience-card">
+            <div>
+              <h3>Associate Clinical Data Coordinator</h3>
+              <div class="company">IQVIA</div>
+            </div>
+            <div class="date">April 2025 – Present</div>
+            <p>One year six months of experience in the Clinical Data Management domain.</p>
+          </article>
+          <article class="card experience-card">
+            <div>
+              <h3>Process Associate</h3>
+              <div class="company">Tata Consultancy Services</div>
+            </div>
+            <div class="date">February 2023 – April 2025</div>
+            <p>Two years and two months of experience in the Clinical Data Management domain.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">Expertise</div>
+          <h2>Technical Skills &amp; Responsibilities</h2>
+          <p class="section-intro">Clinical Data Management activities and database experience listed in the resume.</p>
+        </div>
+        <div class="skills-grid">
+          <article class="card skill-card">
+            <h3>eCRF Design &amp; Development</h3>
+            <p>Reviewing clinical trial protocols to design Electronic Case Report Forms (eCRFs) that capture all required points.</p>
+          </article>
+          <article class="card skill-card">
+            <h3>User Acceptance Testing (UAT)</h3>
+            <p>Executing UAT for clinical databases to ensure systems, folders, forms, and fields function according to study requirements.</p>
+          </article>
+          <article class="card skill-card">
+            <h3>Edit Check Specifications</h3>
+            <p>Defining and creating logical edit checks (simple and complex) to automate data validation and identify discrepancies.</p>
+          </article>
+          <article class="card skill-card">
+            <h3>SOP &amp; Plan Development</h3>
+            <p>Drafting and finalizing study-specific documentation including Data Management Plan (DMP) and Data Validation Plan (DVP).</p>
+          </article>
+          <article class="card skill-card">
+            <h3>Query Management</h3>
+            <p>Reviewing and resolving system-generated queries; issuing and closing manual queries; ensuring all DM, Auto, and clinical queries are closed.</p>
+          </article>
+          <article class="card skill-card">
+            <h3>Cleaning &amp; Reconciliation</h3>
+            <p>Performing regular data review; executing Serious Adverse Event (SAE) and Vendor reconciliation to ensure consistency across databases.</p>
+          </article>
+          <article class="card skill-card">
+            <h3>Freezing &amp; Locking</h3>
+            <p>Systematically restricting data entry and performing final database locks once cleaning and reconciliation are verified.</p>
+          </article>
+          <article class="card skill-card">
+            <h3>Databases</h3>
+            <p>Proficient in Medidata Rave &amp; Rave X.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="competencies">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">Strengths</div>
+          <h2>Core Competencies</h2>
+        </div>
+        <div class="competencies">
+          <div class="competency">Ability to coordinate with the team for achieving the desired timelines.</div>
+          <div class="competency">Ability to handle CDM functional works like Start-up, Conduct, and Close Out activities.</div>
+          <div class="competency">Ability to work independently in a team environment and absorb technical knowledge quickly.</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="education">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">Academic Background</div>
+          <h2>Education</h2>
+        </div>
+        <div class="education-grid">
+          <article class="card education-card">
+            <div class="year">2021</div>
+            <h3>Bachelor of Pharmacy</h3>
+            <p>Victoria College of Pharmacy (ANU)</p>
+            <span class="result">7.46 CGPA</span>
+          </article>
+          <article class="card education-card">
+            <div class="year">2017</div>
+            <h3>Intermediate</h3>
+            <p>Sri Chaitanya Junior College</p>
+            <span class="result">81%</span>
+          </article>
+          <article class="card education-card">
+            <div class="year">2015</div>
+            <h3>SSC</h3>
+            <p>Sri Chaitanya School</p>
+            <span class="result">8.7 GPA</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="languages">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">Communication</div>
+          <h2>Languages</h2>
+        </div>
+        <div class="language-list">
+          <span class="language">Telugu</span>
+          <span class="language">English</span>
+          <span class="language">Hindi</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">Get in touch</div>
+          <h2>Contact</h2>
+          <p class="section-intro">Reach out using the contact details below.</p>
+        </div>
+        <div class="contact-wrap">
+          <div class="card contact-card">
+            <div class="contact-icon">@</div>
+            <div><small>Email</small><a href="mailto:ranjithkumarchintala@gmail.com">ranjithkumarchintala@gmail.com</a></div>
+          </div>
+          <div class="card contact-card">
+            <div class="contact-icon">☎</div>
+            <div><small>Phone</small><a href="tel:+918186941632">+91 8186941632</a></div>
+          </div>
+          <div class="card contact-card">
+            <div class="contact-icon">in</div>
+            <div><small>LinkedIn</small><a href="https://linkedin.com/in/ranjith-chintala" target="_blank" rel="noopener noreferrer">linkedin.com/in/ranjith-chintala</a></div>
+          </div>
+          <div class="card contact-card">
+            <div class="contact-icon">⌖</div>
+            <div><small>Location</small><strong>Guntur, Andhra Pradesh</strong></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">Ranjith Chintala</div>
+  </footer>
+
+  <script>
+    const menuBtn = document.getElementById("menuBtn");
+    const navLinks = document.getElementById("navLinks");
+    menuBtn.addEventListener("click", () => {
+      const isOpen = navLinks.classList.toggle("open");
+      menuBtn.setAttribute("aria-expanded", String(isOpen));
+    });
+    navLinks.querySelectorAll("a").forEach(link => {
+      link.addEventListener("click", () => {
+        navLinks.classList.remove("open");
+        menuBtn.setAttribute("aria-expanded", "false");
+      });
+    });
+  </script>
+</body>
+</html>
